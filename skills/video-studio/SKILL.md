@@ -55,8 +55,8 @@ version: 1.31.0
 - **交付形态三选一 + 条件水印文字**：合成规格确认之后，先问「成品 / 样片 / 成品+样片」，逐字落盘；选「成品」直接跳过样片与水印。选含样片的才单独问水印文字原文并落盘，「你看着办 / 用默认」不算，没原文不生成样片也不交付。两步规则见 `references/review-sample-gate.md`。
 - **交付确认门禁（主动问、明确收口）**：成品做好后专家必须主动问 A 通过 / B 要改 / C 先留存，用户答复逐字落盘才算交付完成；不要让用户自己选「已交付 / 未交付」状态，状态由专家按答复写进记录；沉默 /「你看着办」不算通过，选 B 转 `revision-loop.md`、选 C 留存。见 `references/delivery-confirmation-gate.md`。
 - 同类可以一次问多镜 / 多切点，**跨类不能合并成一次确认**。
-- **生图后端与生视频后端分开选**：§2.5 定生图、`libtv-route.md` §2 定生视频，都默认推荐 LibTV 且保留选择入口（含「我自己的 API」选项），互不自动继承；用户说「整个项目都用同一后端」才一起锁。选后端不是生成授权。用户选自带 API 时按 `../miora-creative-core/references/custom-api-route.md`：先 `--check` 自检（缺密钥/地址未就绪就停下，不静默回退）、问清端点模型与第三方计费边界，密钥由官方 Token 授权声明（`.mcp.json`）收集、不落盘，所有门禁不豁免；调用脚本为 `../scripts/custom_api_generate.py`。
-- **生成默认配置（用户可改）**：凡有 AI 生成，开工先跑只读脚本 `../scripts/read_generation_config.py` 读专家包根目录 `generation-config.json`，把后端 / 模型偏好 / 清晰度档 / 样片对比当作**推荐默认值**带进上面的询问，用户点头才生效；配置不是生成授权、不跳过询问、不写死模型名（模型运行时查），改配置不影响已确认版本。字段与红线见 `../miora-creative-core/references/generation-config.md`。
+- **生图后端与生视频后端分开选**：§2.5 定生图、`libtv-route.md` §2 定生视频，都默认推荐 LibTV 且保留选择入口（含「我自己的 API」选项），互不自动继承；用户说「整个项目都用同一后端」才一起锁。选后端不是生成授权。用户选自带 API 时按 `../miora-creative-core/references/custom-api-route.md`：先 `--check` 自检（缺密钥/地址未就绪就停下，不静默回退）、问清端点模型与第三方计费边界，密钥由官方 Token 授权声明（`.mcp.json`）收集、不落盘，所有门禁不豁免；调用脚本为 `../../scripts/custom_api_generate.py`。
+- **生成默认配置（用户可改）**：凡有 AI 生成，开工先跑只读脚本 `../../scripts/read_generation_config.py` 读专家包根目录 `generation-config.json`，把后端 / 模型偏好 / 清晰度档 / 样片对比当作**推荐默认值**带进上面的询问，用户点头才生效；配置不是生成授权、不跳过询问、不写死模型名（模型运行时查），改配置不影响已确认版本。字段与红线见 `../miora-creative-core/references/generation-config.md`。
 - 「你看着办」「按上一版」「方向已定」不算确认，必须答到具体动作。
 - 改了提示词、首帧、转场编号、成片规格或**生成清晰度档位**，对应那一类**重新确认**；换模型导致清晰度映射值变化也要重新确认。**镜头内容或镜序一变，全镜门禁立即作废并重跑**（见 `references/shot-acceptance-gate.md` §6）。
 - **改稿后的旧版清理门禁（四类生成文件统一）**：对已生成的静态图、视频片段、成片、提示词单出新版本（`_v2`、`_v3` / 「第 2 版」）后，必须按 `references/generated-file-cleanup.md` 让用户明确确认新版（确认里列出确切旧版文件名与删除动作），做完引用依赖检查，再删旧版文件与画布旧节点，并留痕；图片细则见其分册 `image-version-cleanup.md`。**确认前不删、用户说保留就不删、原始素材与流程文档旧版永不删**。这条不是生成授权，也不替代首帧 / 全镜门禁。
@@ -183,9 +183,10 @@ VS_SCRIPTS="${CODEBUDDY_PLUGIN_ROOT}/skills/video-studio/scripts"
 | 定叙事结构 | `../cinema-craft/references/narrative-structures.md` | 选 1 主结构 + 最多 1 副结构，定时间层卡与切层转场，不靠字幕解释时间跳跃 |
 | 定衔接契约 | `../cinema-craft/references/continuity-contract.md` | 每对相邻镜头填衔接卡（六项锚点写实）；接不上按 P0→P4 修，不用特效硬盖 |
 | 定长镜策略 | `../cinema-craft/references/oner-playbook.md` | 一镜到底先选形态与 R1–R4 路线；伪一镜要如实说明不是真单条拍摄 |
+| 定配乐 | 独立技能 `music-score`（`../music-score/SKILL.md`） | 有 BGM 时先出 `03_work/music/score-curve.md` 听觉情绪曲线并确认；查 `emotion-music-map.md` 定配器/BPM 区间/动态；按 `source-rights-decision.md` 定来源与版权等级；出 `music-cue-sheet.csv` 与分镜时间轴对齐（卡点片引用 `beat-grid.md` 的实测 BPM）；按 `mix-hierarchy.md` 定人声 > 音效 > BGM 层级，`score_cue_lint.py` PASS 才混音 |
 | 定特效 | 独立技能 `vfx-studio`（`../vfx-studio/SKILL.md`） | 从 `vfx-catalog.md` 选 **1 个主效果 + 最多 1 个氛围辅效果**，判定 AI 生成 / 后期叠加 / 静帧动效路线，写进 `plan.md` 特效栏并说明成本与风险 |
 
-六条硬规矩：
+七条硬规矩：
 1. **一个镜头一种运动**；复杂运镜改走「静帧 + `zoompan` 动效」，来源栏写清楚，别一律交给 AI 生成。
 2. **提示词写做法不写导演名**；导演名只出现在 `plan.md` 里用于跟用户对齐。
 3. **转场从分镜阶段设计**：匹配剪辑要先出两张同构锚点图，确认形状、光位、色温一致再生成视频。
@@ -195,7 +196,8 @@ VS_SCRIPTS="${CODEBUDDY_PLUGIN_ROOT}/skills/video-studio/scripts"
    - **尾帧别抽"最后一帧"**：生成模型最后 0.1–0.25 秒常有推近、面容漂移、糊化、渐黑。用 `../cinema-craft/scripts/frame_handoff_check.py pick` 自动选距末帧约 0.3 秒的稳定帧，再肉眼确认。
    - **提交下一镜前跑一次量化比对**：`frame_handoff_check.py compare` 出 SSIM / 色差 / 亮度差 / 主体重心偏移，结论 PASS 才提交；WARN 先调色或重出首帧，FAIL 必须重出并带尾帧作主参考。状态卡、参数冻结（同模型 / 同清晰度档位 / 同画幅 / 同帧率 / 同黑边）与三段式首帧提示词见 `../cinema-craft/references/handoff-control.md`。
    - **成片验收**：每对相邻镜头填衔接卡（主体位置、动作姿态、运动方向、视线、光位色温、构图锚点六项写实）；逐对切点抽帧看，结论写进 `03_work/continuity-check.md`。接不上按 `../cinema-craft/references/continuity-contract.md` §3 的 P0→P4 修，禁止用叠化、闪白、粒子、故障风、模糊掩盖，也禁止用它们遮蔽「AI生成」标识。
-6. **先有剧本再有分镜**：有故事的片子，`screenplay.md` 没确认不写 `plan.md`、不写场景脚本；剧本必带「手法选择说明」（结构 SF__ → N__、主手法 T__ ≤3 及理由、钩子/反转秒数、情绪曲线、结尾四选一）；场景脚本的场次、人物、对白、钩子与反转秒数必须与剧本一致，改故事内核要回到剧本层重新确认。
+6. **先有听觉情绪曲线再有混音**：有 BGM 的片子，`score-curve.md` 未经用户确认不选曲、不生成配乐、不进混音；cue 表 lint 未 PASS 不在分镜里写「卡点」；音乐来源授权等级 R3 一律停用。BGM 与卡点不写进 AI 画面生成提示词，那是后期层。规则见 `../music-score/SKILL.md`。
+7. **先有剧本再有分镜**：有故事的片子，`screenplay.md` 没确认不写 `plan.md`、不写场景脚本；剧本必带「手法选择说明」（结构 SF__ → N__、主手法 T__ ≤3 及理由、钩子/反转秒数、情绪曲线、结尾四选一）；场景脚本的场次、人物、对白、钩子与反转秒数必须与剧本一致，改故事内核要回到剧本层重新确认。
 
 ## 生成渠道与 AI 标识合规（开工前必读）
 
@@ -387,6 +389,8 @@ bash "$VS_SCRIPTS/check.sh" 04_output/成片.mp4 1080x1920 30
 
 所有镜头另按 `references/scene-motion-gate.md` 做**场景运动验收**：逐镜看分镜「场景运动」那行写的静态/动态是否真的出现在成片里——静态确认是有意（写明拍点）而非冻结，动态确认至少一处点名的动态真出现；写动态没动的回分镜补或按 §4 走后期动效，不带着冻结背景交付。打斗镜的具体受力互动与验收另见 `../action-choreography/references/impact-feel.md`「背景静止：动作类型下的落点」与 `action-shot-templates.md` §4，那是通用门禁在动作类型下的落点。
 
+有 BGM 的片子另按 `../music-score/SKILL.md` 做**配乐验收**：`music-cue-sheet.csv` lint PASS、卡点片 BPM 已人工锁定、`02_assets/music/rights.md` 无 R3；抽听对白最密段、情绪转折点、首尾三段，结论写 `03_work/music/mix-check.md`。没抽听就写「未检查」，不许编造听感结论。
+
 再按 `references/content-compliance.md` §4 补四项合规自检：抽帧看四角有无角标或被模糊/覆盖过的痕迹、元数据未被清空、`02_assets/generated/provenance.md` 每条产物都有渠道与授权记录、交付说明含发布端 AI 声明提醒。没查的项写「未检查」。
 
 最后按 `references/delivery-scorecard.md` 把上面所有关卡的结论汇成一张评分卡，落 `03_work/delivery-scorecard.md`：每项写 PASS/WARN/FAIL/未做 + 依据文件 + 一句话结论，**有 FAIL 或隐瞒未做项不许交付，WARN 超过 3 条要在交付消息里逐条说明**。评分卡只汇总结论，不复制各关卡正文。
@@ -401,6 +405,7 @@ bash "$VS_SCRIPTS/check.sh" 04_output/成片.mp4 1080x1920 30
 - 封面 jpg（`check.sh` 会生成，不合适就换一个时间点重截）
 - 字幕 srt（有字幕才给）
 - 和方案相比改了什么
+- 音乐来源与授权状态（中文：AI 生成 / 曲库及许可证 / 用户自带、哪些段刻意留白、有无 ducking；见 `../music-score/references/mix-hierarchy.md`）
 - 3~5 张关键帧
 - 最多 3 条改进建议
 
@@ -474,7 +479,7 @@ bash "$VS_SCRIPTS/check.sh" 04_output/成片.mp4 1080x1920 30
 - 每对相邻镜头没有衔接卡、需匹配的镜头对没有 A 尾/B 首双锚点图，不给用户确认、不生成；接不上不许解释成风格，不许用叠化/闪白/粒子/故障风/模糊硬盖，也不许用它们遮蔽「AI生成」标识。
 - **场景运动门禁（所有镜头类型通用）**：分镜 / 场景脚本没写「场景运动」，或写「正常 / 自然 / 环境有反应」等空话、静态没写拍点、动态没点名可见动态，`storyboard_lint.sh` 报错误，不许给用户确认、不许生成；动态写成没动、且没走后期动效兜底的镜不许交付。判定、各类型清单与修法见 `references/scene-motion-gate.md`。L1 纯剪辑 / L0 快修只做出片判定，不写生成字段。
 - **分镜尾帧字段门禁**：分镜 / 场景脚本没写出片出点 / 转场重叠 / 有效出点 / 尾帧抽取点 / 尾帧文件 / 传给下一镜，或 `storyboard_handoff_lint.sh` 报错误，不许给用户确认、不许生成；尾帧必须在分镜阶段就算清，不许等视频生成完再临时抽。
-- **尾帧交接门禁**：上一镜视频没完成、尾帧没抽出或没看过，不生成下一镜首帧；下一镜首帧必须以尾帧为主参考真实传入，不许退化成文字描述或纯文生图；禁止「先批量生成全部首帧再生成视频」；改了上一镜视频，下一镜首帧重出并重新确认。**不许把成片最后一帧直接当尾帧**（片尾 0.1–0.25 秒会漂移），用选帧脚本取 t−0.3s 稳定帧；提交前跑量化比对（`../../cinema-craft/scripts/frame_handoff_check.py compare`），PASS 才提交；相邻镜参数必须冻结。见 `../cinema-craft/references/frame-handoff.md` 与 `handoff-control.md`。
+- **尾帧交接门禁**：上一镜视频没完成、尾帧没抽出或没看过，不生成下一镜首帧；下一镜首帧必须以尾帧为主参考真实传入，不许退化成文字描述或纯文生图；禁止「先批量生成全部首帧再生成视频」；改了上一镜视频，下一镜首帧重出并重新确认。**不许把成片最后一帧直接当尾帧**（片尾 0.1–0.25 秒会漂移），用选帧脚本取 t−0.3s 稳定帧；提交前跑量化比对（`../cinema-craft/scripts/frame_handoff_check.py compare`），PASS 才提交；相邻镜参数必须冻结。见 `../cinema-craft/references/frame-handoff.md` 与 `handoff-control.md`。
 - 叙事结构、时间层卡、切层锚点物没定，不设计转场、不选特效；不靠字幕解释时间跳跃；不把动漫转场特效套给真人 AI 短剧，不宣称 AI 能真一镜到底。
 - 有故事的片子没有通过确认的 `screenplay.md`、或剧本没写「手法选择说明」，不写方案、不写分镜、不生成；场景脚本不得擅自改故事内核；不宣称复刻某编剧或某作品。
 - 不宣称能复刻某位导演或某部作品，只借镜头语法；风格一次只用一个主风格。
@@ -515,12 +520,12 @@ bash "$VS_SCRIPTS/check.sh" 04_output/成片.mp4 1080x1920 30
 - `references/reference-to-new-video.md` — **参考片 + 新需求 → 全新视频**：关系判定（仿做/融合新创/纯风格）、七维参照库、继承/新创决策表与冲突仲裁、逐镜标来源的 `plan.md`、提示词 12 槽回填、从剧情到拆分的完整融合流程
 - `references/shot-language.md` — 景别/机位/运镜/焦距/构图/节奏总纲、镜头表字段、AI 生成限制、运镜→ffmpeg 映射
 - `references/transition-playbook.md` — 转场与剪辑语法决策表、匹配剪辑家族、光效/运动/遮罩/声音转场、衔接契约入口、xfade 速查
-- **独立技能 `../screenplay-studio/`** — 按需求出剧本：`SKILL.md` 六步法与三道门禁、`references/screenwriter-masters.md` 全球顶级编剧谱系（8 组共 150 位，SW-A01…SW-H19）、`brief-to-story.md` 需求六问与故事内核、`story-forms.md` SF1–SF14 结构与 SF→N 映射、`dramatic-techniques.md` T1–T32 戏剧手法与情绪套餐、`character-dialogue.md` 人物与对白、`genre-screenplay-recipes.md` 12 类按类型/时长的剧本配方（含真人 AI 短剧专项）、`script-format-quality.md` 剧本格式与质量门禁
-- **独立技能 `../cinema-craft/`** — 镜头衔接与叙事工艺：`SKILL.md` 五步法与三道门禁、`references/frame-handoff.md` **尾帧→下一镜首帧生成期强制门禁**（链式顺序、抽帧与命名、六项硬锚点、交接记录）、`references/handoff-control.md` **交接量化控制**（状态卡、自动选帧、参数冻结、三段式首帧提示词、SSIM/色差/重心三档判定、失败码 H1–H8，配 `scripts/frame_handoff_check.py`）、`continuity-contract.md` 衔接十维与接不上诊断、`transition-masters.md` 全球顶级转场谱系（M/W/O/S/TM/V）、`oner-playbook.md` 一镜到底与隐藏剪辑、`narrative-structures.md` 12 种叙事结构与时间层卡、`genre-recipes.md` 类型×风格×转场×特效矩阵（含真人 AI 短剧专项）
+- **独立技能 `../screenplay-studio/`** — 按需求出剧本：`SKILL.md` 六步法与三道门禁、`../screenplay-studio/references/screenwriter-masters.md` 全球顶级编剧谱系（8 组共 150 位，SW-A01…SW-H19）、`brief-to-story.md` 需求六问与故事内核、`story-forms.md` SF1–SF14 结构与 SF→N 映射、`dramatic-techniques.md` T1–T32 戏剧手法与情绪套餐、`character-dialogue.md` 人物与对白、`genre-screenplay-recipes.md` 12 类按类型/时长的剧本配方（含真人 AI 短剧专项）、`script-format-quality.md` 剧本格式与质量门禁
+- **独立技能 `../cinema-craft/`** — 镜头衔接与叙事工艺：`SKILL.md` 五步法与三道门禁、`../cinema-craft/references/frame-handoff.md` **尾帧→下一镜首帧生成期强制门禁**（链式顺序、抽帧与命名、六项硬锚点、交接记录）、`../cinema-craft/references/handoff-control.md` **交接量化控制**（状态卡、自动选帧、参数冻结、三段式首帧提示词、SSIM/色差/重心三档判定、失败码 H1–H8，配 `../cinema-craft/scripts/frame_handoff_check.py`）、`continuity-contract.md` 衔接十维与接不上诊断、`transition-masters.md` 全球顶级转场谱系（M/W/O/S/TM/V）、`oner-playbook.md` 一镜到底与隐藏剪辑、`narrative-structures.md` 12 种叙事结构与时间层卡、`genre-recipes.md` 类型×风格×转场×特效矩阵（含真人 AI 短剧专项）
 - `references/director-playbook.md` — 全球约 90 位导演（欧美/东亚/华语/动画/广告）的可复现镜头语法与风格→提示词公式
 - `references/cinematographer-playbook.md` — 摄影大师用光体系、布光技法库、色彩体系、光线→提示词模板
 - `references/video-genres.md` — **全类型视频路由总纲**：12 类配方卡、类型判定、类型×能力库矩阵、混合类型与 `plan.md` 模板；动漫只是其中一类
 - `references/content-compliance.md` — 生成渠道与套餐档位核验、三类 AI 标识的合法处理路径、去标识动作硬红线、责任划分与 `plan.md` 模板、交付前合规自检
 - `references/ffmpeg-recipes.md` — 剪辑/合成/字幕/音频/画幅/导出常用命令
-- **独立技能 `../vfx-studio/`** — 视觉特效选型与落地：`SKILL.md` 四步法、`references/vfx-catalog.md` 特效总库（10 类 91 个效果）、`vfx-masters.md` 顶级 VFX 与日式特效作画、`vfx-implementation.md` 提示词公式与 ffmpeg 配方、`vfx-selection.md` 决策表与题材套装
+- **独立技能 `../vfx-studio/`** — 视觉特效选型与落地：`SKILL.md` 四步法、`../vfx-studio/references/vfx-catalog.md` 特效总库（10 类 91 个效果）、`vfx-masters.md` 顶级 VFX 与日式特效作画、`vfx-implementation.md` 提示词公式与 ffmpeg 配方、`vfx-selection.md` 决策表与题材套装
 - `scripts/` — 分析、拼接、字幕、临时配音、混音脚本（用法见上方「现成脚本」）

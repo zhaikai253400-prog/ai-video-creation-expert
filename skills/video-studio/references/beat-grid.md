@@ -48,10 +48,24 @@ python3 "${CODEBUDDY_PLUGIN_ROOT}/skills/video-studio/scripts/beat_grid.py" \
 ## 4. 与转场、尾帧的联动
 
 - **对拍切点就是成片出点**：分镜的「成片出点」「转场重叠」「有效出点」「尾帧抽取点」仍按 `frame-handoff.md` 的公式算，节拍只决定切点放在哪一拍，不替代公式。
-- 切点对拍改了 → 成片出点变了 → 尾帧作废、下一镜首帧重出（见 `../cinema-craft/references/post-transition-gate.md`）。所以对拍要在分镜阶段定死，不许成片后再挪。
+- 切点对拍改了 → 成片出点变了 → 尾帧作废、下一镜首帧重出（见 `../../cinema-craft/references/post-transition-gate.md`）。所以对拍要在分镜阶段定死，不许成片后再挪。
 - 不许用闪白、粒子、故障风去掩盖"没对上拍"的切点；对不上就改切点或换 BGM 剪辑。
 
-## 5. 交付前检查
+## 5. 与音乐节拍表（cue sheet）的分工
+
+有 BGM 的片子有两张表，别混写：
+
+| 表 | 谁出 | 回答什么 |
+|---|---|---|
+| `03_work/beat-grid/beat-grid.md` + `.json` | 本文件 / `beat_grid.py` | 切点落在**第几拍**、强拍还是弱拍、对拍容差 |
+| `03_work/music/music-cue-sheet.csv` | `../../music-score/references/cue-sheet-standard.md` | **哪一段放哪条音乐**、什么时候起停渐强、情绪转折点、来源授权、混音层级 |
+
+- **BPM 只有一个真值**：由 `music-score` 的 cue 表头锁定（同样要人工听确认），本表引用它，不各写一份、不许出现「约数」。
+- cue 表的 `H/W` 卡点代码引用本文件的拍号与 ±0.08s 容差；本文件不定义情绪与配器。
+- 换 BGM / 改 BGM 剪辑点：两张表一起作废重做，写了拍号的镜头重新核对（本文件 §4 与 cue 表 §3 同时生效）。
+- 只做卡点、没有配乐设计（没选曲、没定情绪）的片子，等于有切点表没有音乐节拍表，交付前按 `../../music-score/SKILL.md` 补曲线与 cue 表。
+
+## 6. 交付前检查
 
 - [ ] 有 BGM 的片子跑了 `beat_grid.py`，`beat-grid.md` 在 `03_work/beat-grid/`
 - [ ] BPM 人工听过并锁定写进 `plan.md`；置信度低或手动指定的已听确认
@@ -59,3 +73,4 @@ python3 "${CODEBUDDY_PLUGIN_ROOT}/skills/video-studio/scripts/beat_grid.py" \
 - [ ] `storyboard_lint.sh` 的节拍检查无错误
 - [ ] 改过 BGM 或 BGM 剪辑点的，节拍表已重测、拍号已重核
 - [ ] 成片切点抽帧核过：实际切点确实落在写的那一拍附近（不是只在分镜上写对了）
+- [ ] 有 BGM 的片子另有 `03_work/music/music-cue-sheet.csv`，BPM 与本节真值一致，`score_cue_lint.py` PASS

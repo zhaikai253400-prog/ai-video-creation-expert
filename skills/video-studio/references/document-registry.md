@@ -24,7 +24,8 @@
 │   ├── deconstruction.md      参考片七维拆解（画面/动作/道具/服装/运镜速度/特效/提示词）
 │   └── reverse-prompt.md      图片/视频反推提示词结果（证据帧 + 12 槽 + 中英双版本 + 置信度）
 ├── 02_assets/                 可复用素材
-│   ├── music/  logo/  fonts/  声音、标识、字体
+│   ├── music/                 音乐素材与授权证据（bgm_*.wav/mp3、rights.md、evidence/）
+│   ├── logo/  fonts/         标识、字体
 │   └── generated/             AI 生成的静帧与视频片段
 │       ├── character-look.md  定妆图登记表（角色/文件/版本/确认/用途）
 │       ├── scene-plates.md    场景图登记表（场号/场景ID/容器分区/文件/版本/确认）
@@ -40,6 +41,7 @@
 │   ├── frame-handoff.md       尾帧→下一镜首帧链式交接记录
 │   ├── scene-align.md         剧本场头 ↔ 场景卡/图 ↔ 分镜镜号三方对齐
 │   ├── dialogue-plan.md       逐镜对白口径、口型策略代码、配音与字幕来源
+│   ├── music/                 配乐一套：score-curve.md / music-cue-sheet.csv+.md / mix-hierarchy.md / cue-check.md / mix-check.md
 │   ├── progress.md            每镜生成任务编号/版本/状态（续跑用，编号不展示给用户）
 │   ├── libtv-audit.md         已有 LibTV 项目/产出的只读六层检查报告（仅检查类请求）
 │   ├── epNN.srt               从分镜生成的字幕（不手写时间轴）
@@ -89,6 +91,10 @@
 | `03_work/handoff/*.json` | `frame_handoff_check.py` 的 `pick` / `compare` 原始输出（选帧候选表、比对全部指标） | L2/L3（多镜连续生成） | `cinema-craft/scripts/frame_handoff_check.py` | 出问题时追溯是选帧错还是生成错 |
 | `03_work/shot-acceptance.md` | **全镜确认记录**：本轮全部镜号、文件/版本/来源、抽帧自检结论、用户逐镜结论与答复原文、时间 | L0/L1/L2/L3（凡有转场 / 合成） | `references/shot-acceptance-gate.md` | **全镜逐镜通过才允许写 `build.sh` / 时间线编辑 / 拼接 / 烧字幕 / 混音 / 导出**；镜头变化即作废重跑 |
 | `03_work/dialogue-plan.md` | 逐镜对白口径、口型策略代码（改镜/侧脸/背影/远景）、配音来源、字幕来源 | 条件：有对白/口播/旁白 | `references/dialogue-lip-subtitle.md` | 露嘴正脸镜未改不进生成 |
+| `03_work/music/score-curve.md` | 成片级听觉情绪曲线：段落/时间码/场号镜号/主情绪/强度 0–5/转折点/音乐动作/对应 cue | 条件：有 BGM（L1–L3） | `../../music-score/references/score-curve-template.md` | **曲线确认（门禁 A）**，未确认不选曲、不生成配乐 |
+| `03_work/music/music-cue-sheet.csv` + `.md` | 逐 cue 音乐节拍表：起止、场号镜号、情绪强度、来源、BPM 状态、卡点代码、动态、混音层级、授权等级；表头锁主 BPM | 条件：有 BGM | `../../music-score/references/cue-sheet-standard.md` | `score_cue_lint.py` PASS 才进混音；换 BGM 出 v2 重测 |
+| `02_assets/music/rights.md` | 每条音乐的来源、许可证/授权范围、署名、证据路径、风险等级 R0–R3、确认人与日期 | 条件：有 BGM | `../../music-score/references/source-rights-decision.md` | **来源与版权确认（门禁 B）**，R3 停用 |
+| `03_work/music/mix-hierarchy.md` / `cue-check.md` / `mix-check.md` | 三层音量目标与 ducking 参数 / cue lint 报告 / 成片抽听三段结论 | 条件：有 BGM 且进入混音 | `../../music-score/references/mix-hierarchy.md` | **混音前确认（门禁 C）**：lint PASS + 全镜确认门禁 |
 | `03_work/progress.md` | 镜号、类型、版本、任务编号、状态、本地文件名 | L3（长任务必填） | `video-studio/SKILL.md`「长任务与续跑」 | 提交/拿回产物立刻记一行 |
 | `03_work/confirmations.md` | 每次门禁：问了什么、给了哪些选项、用户何时选了哪个、对应版本；**交付形态（成品 / 样片 / 成品+样片）**；选含样片再记**水印文字原文 / 方向 / 速度 / 字号 / 透明度 / 答复原文**；**交付确认 A 通过 / B 要改 / C 先留存（答复原文、对应交付状态）** | L2/L3（多门禁） | `video-studio/SKILL.md` 四类动作门禁 / `references/review-sample-gate.md` / `references/delivery-confirmation-gate.md` | 对话口头确认也算，但要落一行；形态必须落盘，选含样片却没水印原文不生成样片；交付确认不主动问不算交付完成，状态由专家按答复写 |
 | `03_work/review-sample/<中文订单名>_第N版_样片.mp4` | 与成品同源同规格、只多滚动水印的送审样片；文件名必须含「样片」 | 交付形态选「样片 / 成品+样片」（选「成品」不生成） | `references/review-sample-gate.md` / `scripts/rolling_watermark.sh` | 主文件留此目录；按形态复制中文名副本进 `04_output/` 并注明送审版；成品永不叠水印 |
@@ -107,9 +113,9 @@
 | 档位 | 开工就要有 | 命中条件才加 |
 |---|---|---|
 | L0 快修 | `03_work/build.sh`、`delivery-check.md`、`delivery-note.md` | 涉及四类动作时补对应确认记录 |
-| L1 剪辑 | `brief.md`、`plan.md`（精简）、`storyboard/main.md`（剪辑表）、`03_work/build.sh`、交付两件 | 有匹配/叠化切点 → `continuity-cards.md`、`continuity-check.md`；有字幕 → `epNN.srt` |
-| L2 生成 | 在 L1 基础上加 `script.md`、`asset-bible.md`（有资产时）、`03_work/prompts/`、`provenance.md`、`confirmations.md` | 有场景图 → `scene-plates.md`、`scene-align.md`；有定妆图 → `character-look.md`；有道具图 → `prop-plates.md`；有参考片 → `deconstruction.md`；要反推 → `reverse-prompt.md`；有对白 → `dialogue-plan.md` |
-| L3 剧情 | 全套：`brief.md`、`screenplay.md`、`story-bible.md`、`plan.md`、`asset-bible.md`、`character-look.md`、`scene-plates.md`、`script.md`、`storyboard/`、`03_work/prompts/`、`confirmations.md`、`progress.md`、`frame-handoff.md`、`continuity-cards.md`、`continuity-check.md`、`scene-align.md`、`provenance.md`、交付两件 | 同 L2 的条件项（含 `prop-plates.md`）；LibTV 检查请求另建 `libtv-audit.md` 且不进制作流水线 |
+| L1 剪辑 | `brief.md`、`plan.md`（精简）、`storyboard/main.md`（剪辑表）、`03_work/build.sh`、交付两件 | 有匹配/叠化切点 → `continuity-cards.md`、`continuity-check.md`；有字幕 → `epNN.srt`；**有 BGM → `03_work/music/` 配乐文档组 + `02_assets/music/rights.md`** |
+| L2 生成 | 在 L1 基础上加 `script.md`、`asset-bible.md`（有资产时）、`03_work/prompts/`、`provenance.md`、`confirmations.md` | 有场景图 → `scene-plates.md`、`scene-align.md`；有定妆图 → `character-look.md`；有道具图 → `prop-plates.md`；有参考片 → `deconstruction.md`；要反推 → `reverse-prompt.md`；有对白 → `dialogue-plan.md`；有 BGM → `03_work/music/` 配乐文档组 + `rights.md` |
+| L3 剧情 | 全套：`brief.md`、`screenplay.md`、`story-bible.md`、`plan.md`、`asset-bible.md`、`character-look.md`、`scene-plates.md`、`script.md`、`storyboard/`、`03_work/prompts/`、`confirmations.md`、`progress.md`、`frame-handoff.md`、`continuity-cards.md`、`continuity-check.md`、`scene-align.md`、`provenance.md`、交付两件 | 同 L2 的条件项（含 `prop-plates.md`、配乐配乐文档组 + `rights.md`）；LibTV 检查请求另建 `libtv-audit.md` 且不进制作流水线 |
 
 **不建空文件**：没对白就别建 `dialogue-plan.md`，没参考片就别建 `deconstruction.md`，没出定妆/场景/道具图就别建对应登记表；但清单里写了「L2/L3 必有」的文档缺失，视为流程没走完，不许进入下一步。图片文件本身不是文档，**每张图必须在对应登记表里有一行**（文件名、版本、对应卡、确认答复）；`asset-bible.md` 只写设定与指向，不重复登记图片。
 

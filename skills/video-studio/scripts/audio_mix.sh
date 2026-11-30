@@ -6,6 +6,8 @@
 #   -k 视频原声：keep 保留（默认）| mute 去掉
 #   -l 响度目标 LUFS，短视频平台 -14
 # 有人声（原声或配音）时 BGM 自动压低（sidechain ducking）
+# 配乐设计与三层音量决策见 ../music-score/references/mix-hierarchy.md；
+# 本脚本只做单条 BGM 全局铺满，分段渐强/渐弱/多曲切换按 cue 表在 03_work/build.sh 里处理。
 set -euo pipefail
 
 IN=""; OUT=""; BGM=""; VO=""; GAIN=0.25; KEEP=keep; LUFS=-14

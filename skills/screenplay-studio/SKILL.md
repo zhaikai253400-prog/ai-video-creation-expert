@@ -79,6 +79,7 @@ version: 1.1.0
 - 钩子：第 __ 秒，<观众实际看到/听到的东西>
 - 反转点：第 __ 秒，<翻了什么>；前置伏笔登记号 V__
 - 情绪曲线：压 → 爆 → 压 → 爆（标出秒数）
+- 情绪强度与转折点（供 `../music-score/` 继承，不写具体配乐）：每场强度 0–5；转折点类型（钩子/反转/揭示/情绪翻面/高潮起/落点留白/收尾）+ 秒数
 - 结尾 / 行动号召：___
 - 人物数：__ 人；对白总字数：__ 字；总时长：__ 秒
 - 未采用的备选方案与理由：___
@@ -118,6 +119,7 @@ version: 1.1.0
 | 结构在镜头层怎么落地（时间层卡、切层转场、N1–N12、倒叙插叙的画面区分） | `../cinema-craft/references/narrative-structures.md` |
 | 镜头之间接得住、转场谱系、一镜到底、衔接验收 | `../cinema-craft/` |
 | 分镜、场景脚本 `script.md`、生成提示词、剪辑合成、交付 | `../video-studio/` |
+| 情绪强度、转折点秒数 → 听觉情绪曲线与音乐节拍表 | `../music-score/references/score-curve-template.md`（剧本只给锚点，不写配器与 BPM） |
 | 特效选型与实现 | `../vfx-studio/` |
 | 判类型（12 类）、导演风格、摄影用光、渠道合规 | `../video-studio/references/video-genres.md` / `director-playbook.md` / `cinematographer-playbook.md` / `content-compliance.md` |
 

@@ -1,5 +1,31 @@
 # 更新日志
 
+## v2.8.4 — 音乐配乐（Music & Score）
+
+补上「有画面节拍表、没有音乐节拍表」这块缺口。此前 `voice-adaptation` 只管人声、`audio_mix.sh` 只管把轨道混在一起、`beat-grid.md` 只管切点落在第几拍，没人负责「这段该用什么调性的 BGM、紧张戏要不要渐强、转场要不要卡点、音乐从哪来、和人声怎么共存」。
+
+### 新增技能 `music-score`（6 份文档 / 764 行 + 1 个脚本）
+- `SKILL.md`：三道门禁（A 曲线确认 / B 来源与版权确认 / C cue lint + 全镜确认后才混音）与四步流程；明确与 `voice-adaptation`、`audio_mix.sh`、`beat-grid.md` 的分工。
+- `references/emotion-music-map.md`：16 类情绪/戏剧情境 → 配器、BPM 起点区间、调性与和声、动态走向、禁忌；强度 0–5 → 配器层数；转折点 → 音乐动作；12 类视频起手套装。
+- `references/source-rights-decision.md`：AI 生成配乐 / 免版权曲库 / 用户自带 / 不用音乐四条路线决策树，许可证类型与常见坑、授权记录字段、风险等级 R0–R3 与处置。
+- `references/cue-sheet-standard.md`：音乐节拍表 CSV 字段、`H/W/S/F/O/N` 卡点代码、与分镜时间轴对齐公式、±0.08s 容差、BPM 单一真值、换 BGM 作废规则。
+- `references/mix-hierarchy.md`：人声 > 音效 > BGM 三层优先级、分段 dB/LUFS 建议、频段避让、`audio_mix.sh` 参数映射与分段音量写法、抽听验收。
+- `references/score-curve-template.md`：成片级听觉情绪曲线模板（段落表 + ASCII 曲线 + 转折点清单）。
+- `scripts/score_cue_lint.py`：cue 表校验（字段 / 时间连续 / 强度跳跃 / 卡点 BPM / R3 / 镜头边界对齐）与空白模板生成；干净样本 PASS、坏样本退出码 2 已实测。
+
+### 接入
+- `agents/` 主文件：技能分工表、4d 配乐门禁、版权红线；`plugin.json` 版本与 skills 声明。
+- `video-studio`：`SKILL.md` 表格加「定配乐」、硬规矩加第 7 条、自检与交付补配乐验收；`beat-grid.md` 新增 §5 与 cue 表分工；`brief-template.md` / `scene-script-template.md` 补配乐字段并禁止 BPM 约数；`document-registry.md` 新增 `03_work/music/` 配乐文档组与 `02_assets/music/rights.md`；`audio_mix.sh` 头注释指向混音层级。
+- `screenplay-studio`：剧本场头补「情绪强度 0–5 / 转折点类型」，作为听觉情绪曲线的上游锚点（不写配器与 BPM）。
+- `ai-video-editing` / `voice-adaptation`：明确配乐与版权归 `music-score`，人声仍归 `voice-adaptation`。
+- `README.md` / `CAPABILITIES.md` / `CHANGELOG.md` 同步；能力统计按打包文件集重算。
+
+### 顺带修正
+修掉包内 18 处跨技能相对引用断链：`video-studio/references/` 下少写一级 `../`、包根 `scripts/` 被写成 `skills/scripts/`、跨技能索引省略技能前缀；本次新增的 `music-score` 引用统一用标准相对路径。既有「技能内简写」写法（如 `references/xxx.md`）保持不变。
+
+### 边界（不变）
+不搬他人音乐、不承诺绝对免版权、不去除音频水印、不做人声分离；AI 生成配乐仍按 `libtv-route.md` 选后端与模型、样片与生成确认门禁一概不豁免；BGM 与卡点不写进 AI 画面生成提示词。
+
 ## v2.8.3 — 能力介绍改写
 
 - 能力介绍改写为更通俗易懂的版本，突出从想法到成片的全流程价值。功能与规则不变。

@@ -77,12 +77,14 @@ version: 1.0.2
 
 ### 第 5 步：执行
 
+涉及 BGM 铺轨、分段音量、卡点或音乐来源时，先按 `../music-score/SKILL.md` 读 `03_work/music/music-cue-sheet.csv`：本技能不自行决定「哪段放什么音乐」，只按已确认的 cue 表与 `mix-hierarchy.md` 执行；cue lint 未 PASS 或授权 R3 不进混音。
+
 - 用户同意后、生成前，若没有画布则先建一张 `.miora` 空画布并打开；已建不要重复建。
 - 每拿到一件产物立刻写进这张画布（判据：成功拿到本地文件）；所有成片在同一张画布。
 - 多条要一致时用参考图作视觉锚点并复用；无参考图时一致性弱，如实告知；严格跨条身份一致做不到，不硬做。
 - 没拿回结果先 `miora_query_task` 查状态，不当失败处理；用户跨轮次问"好了吗"先查上一轮任务状态。
 - 不重复提交：原任务在跑不发新生成；降超时只能经同意后缩短时长/降分辨率（那是新生成，不是重试）。
-- Prompt：完整描述或用户示意"用原话"就逐字透传；含糊则补主体/动作/镜头运动/光线氛围/结束状态，**一个镜头一种运动**。镜头运动、光位、色调的具体写法查同专家 `video-studio` 技能的 `references/shot-language.md`（§3 运镜提示词句式、§10 AI 生成限制）与 `references/cinematographer-playbook.md`（§4 光线模板）：写「景别/机位/一种运动/光源方向/光质/主色/结束状态」，不堆 `cinematic, 8k, masterpiece` 这类空词，也不写导演名。复杂运镜（推轨变焦、长镜跟拍、多运动叠加）改为静帧 + ffmpeg 动效，不做生成。不写 `no watermark` / `remove logo` / `watermark-free` 等绕标识指令，也不为去水印做裁切、模糊、覆盖、inpaint 或清元数据（见 `../video-studio/references/content-compliance.md`）；画面要干净应在生成前选官方无水印档位或本地开源模型。涉及粒子/魔法/光效/爆炸/消散等特效时，先加载同专家 `vfx-studio` 选型并在方案阶段定稿，提示词按 `../vfx-studio/references/vfx-implementation.md` §2 写「起→承→止」的过程，不写效果名、工作室名、流派名；能用后期叠加稳做的光晕/粒子/质感不交给生成；文字一律后期烧录。
+- Prompt：完整描述或用户示意"用原话"就逐字透传；含糊则补主体/动作/镜头运动/光线氛围/结束状态，**一个镜头一种运动**。镜头运动、光位、色调的具体写法查同专家 `video-studio` 技能的 `../video-studio/references/shot-language.md`（§3 运镜提示词句式、§10 AI 生成限制）与 `../video-studio/references/cinematographer-playbook.md`（§4 光线模板）：写「景别/机位/一种运动/光源方向/光质/主色/结束状态」，不堆 `cinematic, 8k, masterpiece` 这类空词，也不写导演名。复杂运镜（推轨变焦、长镜跟拍、多运动叠加）改为静帧 + ffmpeg 动效，不做生成。不写 `no watermark` / `remove logo` / `watermark-free` 等绕标识指令，也不为去水印做裁切、模糊、覆盖、inpaint 或清元数据（见 `../video-studio/references/content-compliance.md`）；画面要干净应在生成前选官方无水印档位或本地开源模型。涉及粒子/魔法/光效/爆炸/消散等特效时，先加载同专家 `vfx-studio` 选型并在方案阶段定稿，提示词按 `../vfx-studio/references/vfx-implementation.md` §2 写「起→承→止」的过程，不写效果名、工作室名、流派名；能用后期叠加稳做的光晕/粒子/质感不交给生成；文字一律后期烧录。
 
 ### 第 6 步：验收
 
