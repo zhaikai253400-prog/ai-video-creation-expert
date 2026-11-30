@@ -1,0 +1,17 @@
+#!/usr/bin/env sh
+# 客户端提醒：禁止把代码直接推到受保护分支，必须走 Pull Request。
+# 安装（每个 clone 只需一次，配置不随仓库分发）：
+#   git config core.hooksPath tools/hooks
+# 注意：这是本地提醒，真正的强制来自 GitHub 分支保护规则。
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main|refs/heads/develop)
+      echo "[X] 禁止直接推送到受保护分支: $remote_ref" >&2
+      echo "    请切到 feature/* 分支并 push，然后在 GitHub 上提 Pull Request。" >&2
+      echo "    例: git checkout -b feature/my-change develop" >&2
+      exit 1
+      ;;
+  esac
+done
+exit 0

@@ -19,6 +19,20 @@
 
 初始状态：`main` 与 `develop` 都指向 v2.8.3，`main` 上有 tag `v2.8.3`。
 
+## 2. 合并请求（强制）
+
+GitHub 上对 `main`、`develop` 开启了**分支保护**：禁止直接 push（含仓库所有者），所有改动必须经 Pull Request 合并。
+配套：`.github/PULL_REQUEST_TEMPLATE.md`（PR 检查清单）与 CI `Package Expert`（PR 时自动跑自检与打包）。
+
+本机装一次钩子，直接 push 受保护分支时会被拦下并给出提示：
+
+```bash
+git config core.hooksPath tools/hooks
+```
+
+正确姿势：`git checkout -b feature/<短名> develop` -> 改代码 -> `git push -u origin feature/<短名>` -> GitHub 提 PR -> CI 通过 -> 合并。
+钩子只是本地提醒，真正的强制力来自 GitHub 分支保护规则。
+
 ```bash
 # 开始一项改动
 git checkout develop && git pull
@@ -41,7 +55,7 @@ git checkout develop && git merge --no-ff release/v2.8.4
 git push origin main develop --tags
 ```
 
-## 2. 打包
+## 3. 打包
 
 ```bash
 python tools/package.py                 # 自检 + 生成 dist/ai-video-creation-expert-vX.Y.Z.zip
@@ -61,7 +75,7 @@ CHANGELOG 含当前版本、zip 与仓库逐文件哈希一致、无开发辅助
 GitHub Actions 会在 push 到 `main`/`develop`/`v*` tag 或提 PR 时自动跑一遍自检与打包，
 产物在 workflow run 的 Artifacts 里，可直接下载上传市场。
 
-## 3. 改动注意
+## 4. 改动注意
 
 - **版本号必须递增**：市场校验要求包内版本大于当前最新版本，降版本或复用版本会被拒。
 - 新增/删除技能：同步改 `plugin.json` 的 `skills` 数组，以及 `CAPABILITIES.md` 的文档数、行数统计和 `README.md`。
