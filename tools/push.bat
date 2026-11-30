@@ -5,7 +5,7 @@ setlocal
 cd /d "%~dp0.."
 
 echo [*] Verifying GitHub access ...
-git ls-remote --exit-code origin >nul 2>&1
+git ls-remote origin >nul 2>&1
 if errorlevel 1 (
   echo [X] Cannot reach origin. Check network / GitHub authentication.
   echo     SSH key:  https://github.com/settings/keys
