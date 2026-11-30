@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | 独立技能 | **14 个** | `video-studio`、`screenplay-studio`、`cinema-craft`、`vfx-studio`、`ai-video-editing`、`miora-creative-core`、`miora-image-generation`、`miora-video-generation`、`miora-brand-design`、`visual-prompt-craft`、`action-choreography`、`prompt-reverse`、`voice-adaptation`、`music-score` |
 | 技能文档 | **112 份 / 15044 行** | 14 份 `SKILL.md` + 98 份 `references/*.md`（含 `music-score/` 6 份 / 764 行） |
-| 全包 Markdown | 116 份 / 16315 行 | 含 README、CHANGELOG、本文 |
+| 全包 Markdown | 116 份 / 16317 行 | 含 README、CHANGELOG、本文 |
 | 可执行脚本 | 19 个 | `video-studio/scripts/` + `cinema-craft/scripts/`（含尾帧门禁、交接执行器）+ `voice-adaptation/scripts/` + `music-score/scripts/score_cue_lint.py` |
 | **编号化能力条目** | **328 条** | 150 编剧 + 14 结构 + 32 手法 + 41 转场 + 91 特效（不含 N/R/P 等流程编号） |
 | 导演 / 摄影谱系 | 90+ 位导演 / 20 位摄影大师 | 另含 20+ 布光技法、12 套色彩体系 |

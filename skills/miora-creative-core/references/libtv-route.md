@@ -26,7 +26,7 @@
 | 用户问「有哪些模型 / 能不能指定模型」 | 同上，可对照 `model-catalog.md` 快照展示全量清单；清单外模型不能硬填 |
 | LibTV 未连接 / `doctor` 不可用 / 本次执行未开放 | **不静默回退**：先告知用户，问是接受 miora 还是等连接恢复；用户选了才走 |
 
-**判定顺序**：用户明确指定 > **配置默认值（`generation-config.json`，作推荐项）** > **默认 LibTV（询问式确认）** > 不可用时问用户是否接受 miora。配置后端可为 `libtv` / `miora` / `api` / `ask`，其中 `api` 是用户自带的第三方生成 API，走 `custom-api-route.md`，不是默认项。开工先跑只读脚本 `../../scripts/read_generation_config.py` 读偏好，把配置值作为询问里的推荐项；**配置只是默认值，不取消询问、不代替生成授权、不写死模型名**——规则见 `generation-config.md`。三条链路的画布、计费、交付形态不同。
+**判定顺序**：用户明确指定 > **配置默认值（`generation-config.json`，作推荐项）** > **默认 LibTV（询问式确认）** > 不可用时问用户是否接受 miora。配置后端可为 `libtv` / `miora` / `api` / `ask`，其中 `api` 是用户自带的第三方生成 API，走 `custom-api-route.md`，不是默认项。开工先跑只读脚本 `../../../scripts/read_generation_config.py` 读偏好，把配置值作为询问里的推荐项；**配置只是默认值，不取消询问、不代替生成授权、不写死模型名**——规则见 `generation-config.md`。三条链路的画布、计费、交付形态不同。
 
 ---
 
@@ -75,7 +75,7 @@
 | 选完又想改 | 生成前可改一次，不算成本；**已有样片或产物后要改**，先说明重做成本，用户确认才切 |
 
 > **后端选择 ≠ 生成授权**：选定 A/B/C 只决定生视频链路，**不豁免 §6 的两道门禁**（首帧确认 → 生成确认）；§2.5 选定生图后端也**不豁免生图确认**。方向确认、改稿确认、工具加载、`doctor` ready 都不等于「可以生成视频 / 可以生成图」。
-> **配置默认值口径**：`generation-config.json` 里的后端 / 清晰度 / 样片对比只是推荐默认值，开工用 `../../scripts/read_generation_config.py` 读取作推荐项，仍按本节问一次、用户点头才生效；配置写死 libtv/miora 也不跳过询问。模型偏好不是固定模型名，运行时仍用 `search_models` 查；规则见 `generation-config.md`。
+> **配置默认值口径**：`generation-config.json` 里的后端 / 清晰度 / 样片对比只是推荐默认值，开工用 `../../../scripts/read_generation_config.py` 读取作推荐项，仍按本节问一次、用户点头才生效；配置写死 libtv/miora 也不跳过询问。模型偏好不是固定模型名，运行时仍用 `search_models` 查；规则见 `generation-config.md`。
 
 ### 2.4 选择结果记到哪里（防反复问）
 
@@ -205,7 +205,7 @@ LibTV **只接生成与画布**，前期规划仍走本专家：
 **重生成、改镜、去掉花字后的重出一版，同样要过这两道**——不能因为「上一版已经确认过」就跳过。
 **转场与合成也单独确认，且有一道前置总闸**：**先把本轮所有镜头逐镜展示给用户看过并明确确认「全部通过」**（`../../video-studio/references/shot-acceptance-gate.md`，记录落 `03_work/shot-acceptance.md`），再按 `../../video-studio/SKILL.md`「四类动作确认门禁」分别确认转场切点表与合成规格；本节两道门禁只覆盖生图与生视频，不能替代全镜门禁或转场 / 合成确认。**全镜没确认完，不许做画布粗剪、时间线编辑、拼接或导出**。
 
-1. 跑 `../../scripts/read_generation_config.py` 读配置默认（推荐项，非授权）→ 读本文件 → 按 §2 / §2.5 / 清晰度规则问一次并拿到用户答复 → **按 §2.6 让用户选生视频模型与生图模型并写进 `brief.md` / `plan.md`** → `doctor` → `get_capabilities` → `search_models` + `get_model`（模型偏好只作倾向，不写死模型名）。
+1. 跑 `../../../scripts/read_generation_config.py` 读配置默认（推荐项，非授权）→ 读本文件 → 按 §2 / §2.5 / 清晰度规则问一次并拿到用户答复 → **按 §2.6 让用户选生视频模型与生图模型并写进 `brief.md` / `plan.md`** → `doctor` → `get_capabilities` → `search_models` + `get_model`（模型偏好只作倾向，不写死模型名）。
 2. 用 `create_project` / `target_project` 建或选画布；按镜号 `create_node`，把已确认的提示词与素材挂上。
 3. **门禁一：首帧锚点图确认（不可跳过）**。先确认生图后端已按 §2.5 选定并记录；再逐镜把首帧图拿出来给用户看：新镜先出图（按所选后端：`miora_edit_image` / `miora_text_to_image`、LibTV `image-creation`、或用户点名的其它工具）；**重生成优先复用上一版已确认的首帧，但必须把那张图重新调出来给用户看并明确问「这一版用这张首帧吗」**，不许默认沿用。拿到明确答复前，不得提交任何视频生成任务。提问模板见 §6.1。
 3b. **首帧改稿后的旧图清理**：用户要求调整已生成的首帧 / 定妆 / 场景 / 道具等静态图时，新版本按第 3 步重新展示确认，确认问句里列出确切旧版文件名与删除动作；完成依赖检查（仍作锚点 / 参考图 / 在用镜号 / 画布节点 / 合规留痕）后，删旧版图片文件与画布旧节点并在登记表 / `provenance.md` / `confirmations.md` 留痕。规则见 `../../video-studio/references/image-version-cleanup.md`；确认前不删、LibTV 不豁免。

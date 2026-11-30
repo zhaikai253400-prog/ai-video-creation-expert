@@ -41,10 +41,10 @@
 
 | 步 | 产物 | 必查 | 门禁 |
 |---|---|---|---|
-| 1 定关系与分档 | `brief.md` 头部 | `../video-studio/SKILL.md` 分档表 | 关系判定写进需求单 |
+| 1 定关系与分档 | `brief.md` 头部 | `../SKILL.md` 分档表 | 关系判定写进需求单 |
 | 2 拆参考片 | `01_reference/` 七维表 | `reference-deconstruction.md`、`deconstruction-dimensions.md` | 镜头表填不满不许进下一步 |
-| 3 拆新需求定内核 | `brief.md` 故事栏 + `story-bible.md` | `../screenplay-studio/references/brief-to-story.md` | 需求六问齐全 |
-| 4 写新剧情 | `screenplay.md` | `../screenplay-studio/SKILL.md` 六步法 | 三道门禁 + 手法选择说明 |
+| 3 拆新需求定内核 | `brief.md` 故事栏 + `story-bible.md` | `../../screenplay-studio/references/brief-to-story.md` | 需求六问齐全 |
+| 4 写新剧情 | `screenplay.md` | `../../screenplay-studio/SKILL.md` 六步法 | 三道门禁 + 手法选择说明 |
 | 5 融合出方案 | `plan.md` 逐镜标继承/新创 | 本文 §3 对照表 + `brief-template.md` | `AskUserQuestion` 确认 |
 | 6 场景脚本与提示词 | `script.md` | `scene-script-template.md` + `../visual-prompt-craft/` | 逐镜最终提示词确认 |
 | 7 样片与成片 | 前 3 镜样片 → 成片 | `ai-drama.md` / `ffmpeg-recipes.md` | 样片通过才全量生成 |

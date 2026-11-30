@@ -12,7 +12,7 @@ user-invocable: false
 
 | 步骤 | 做什么 | 相关参考 |
 |---|---|---|
-| 1 | 意图识别：定 domain skill、定场景；凡有 AI 生成先跑只读脚本 `../scripts/read_generation_config.py` 读配置默认（推荐项、非授权），再按 §2 / §2.5 发起一次后端选择询问，**推荐值取配置默认（无配置时 LibTV），用户可改 miora / 自带 api**，不跳过询问直接下单；选 LibTV 后再按 §2.6 让用户选生图 / 生视频模型 | `references/generation-config.md`、`references/libtv-route.md` §1、§2、§2.5、§2.6、`references/model-catalog.md`、`references/custom-api-route.md` |
+| 1 | 意图识别：定 domain skill、定场景；凡有 AI 生成先跑只读脚本 `../../scripts/read_generation_config.py` 读配置默认（推荐项、非授权），再按 §2 / §2.5 发起一次后端选择询问，**推荐值取配置默认（无配置时 LibTV），用户可改 miora / 自带 api**，不跳过询问直接下单；选 LibTV 后再按 §2.6 让用户选生图 / 生视频模型 | `references/generation-config.md`、`references/libtv-route.md` §1、§2、§2.5、§2.6、`references/model-catalog.md`、`references/custom-api-route.md` |
 | 2 | 定参数、确认要产出什么 | `references/input-contract.md` |
 | 3 | 用户同意后：先建画布并打开，再发起生成，如果已经创建过画布就不要重复创建（走 LibTV 时按其路由卡建项目画布） | `references/canvas-delivery.md` / `references/libtv-route.md` |
 | 4 | 每拿到一件产物：立刻写进画布 | `references/canvas-delivery.md` |
@@ -52,7 +52,7 @@ user-invocable: false
 
 每次发起生成之前，必须用 `AskUserQuestion` 提问，等用户答复后再发起生成。
 
-**开工先读生成默认配置**：凡有 AI 生成，先用只读脚本 `../scripts/read_generation_config.py` 读专家包根目录的 `generation-config.json`，把里面的后端 / 模型偏好 / 清晰度 / 样片对比当作**推荐默认值**带进下面的询问，用户点头才生效。**配置不是生成授权、不跳过询问、不写死模型名**；写 Clearness 档也仍是推荐项，用户不确认不许提交。完整字段、改法与红线见 `references/generation-config.md`。
+**开工先读生成默认配置**：凡有 AI 生成，先用只读脚本 `../../scripts/read_generation_config.py` 读专家包根目录的 `generation-config.json`，把里面的后端 / 模型偏好 / 清晰度 / 样片对比当作**推荐默认值**带进下面的询问，用户点头才生效。**配置不是生成授权、不跳过询问、不写死模型名**；写 Clearness 档也仍是推荐项，用户不确认不许提交。完整字段、改法与红线见 `references/generation-config.md`。
 
 ### 参数怎么定
 

@@ -20,8 +20,10 @@
 - `ai-video-editing` / `voice-adaptation`：明确配乐与版权归 `music-score`，人声仍归 `voice-adaptation`。
 - `README.md` / `CAPABILITIES.md` / `CHANGELOG.md` 同步；能力统计按打包文件集重算。
 
-### 顺带修正
-修掉包内 18 处跨技能相对引用断链：`video-studio/references/` 下少写一级 `../`、包根 `scripts/` 被写成 `skills/scripts/`、跨技能索引省略技能前缀；本次新增的 `music-score` 引用统一用标准相对路径。既有「技能内简写」写法（如 `references/xxx.md`）保持不变。
+### 顺带修正（全包清理相对引用断链，共 38 处）
+- 本次新增/改动的 16 个文件内 20 处：`video-studio/references/` 下引用别的技能时少写一级 `../`、包根 `scripts/` 被写成 `skills/scripts/`、跨技能索引省略技能前缀、新增 `music-score` 的引用简写。
+- 历史遗留 18 处同类断链，分布在 12 个文件（例：`shot-acceptance-gate.md` 等文档引用 `cinema-craft` 时把该有的两级上跳写成了一级）。这批在 2.8.3 基线就存在，此前只扫改动文件时漏掉了。
+- 校验脚本改为全包扫描（`source_files()` 内全部 128 份文档），最终**显式相对引用 0 断链**。既有「技能内简写」（以技能根为基准的文档名清单）保持不变。
 
 ### 边界（不变）
 不搬他人音乐、不承诺绝对免版权、不去除音频水印、不做人声分离；AI 生成配乐仍按 `libtv-route.md` 选后端与模型、样片与生成确认门禁一概不豁免；BGM 与卡点不写进 AI 画面生成提示词。

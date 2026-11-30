@@ -8,9 +8,9 @@
 | 用户意见类型 | 例子 | 根因层 | 回流到哪份文档 |
 |---|---|---|---|
 | 口味偏好 | "调色再暖点""别这么闪""节奏再慢些" | 偏好层 | `style-fingerprint.md` 对应项，升 v2 并写依据 |
-| 叙事 / 结构 | "钩子不够早""反转没铺垫""结尾太拖" | 剧本层 | `../screenplay-studio/references/dramatic-techniques.md` 的伏笔/反转检查、`story-forms.md` 时长预算 |
+| 叙事 / 结构 | "钩子不够早""反转没铺垫""结尾太拖" | 剧本层 | `../../screenplay-studio/references/dramatic-techniques.md` 的伏笔/反转检查、`story-forms.md` 时长预算 |
 | 分镜 / 节奏 | "切太碎""这个动作看不清""切点不对拍" | 分镜层 | `shot-language.md` 时长默认、`beat-grid.md` 对拍规则、`ai-drama.md` 拆镜规则 |
-| 跨镜衔接 | "脸变了""动作断了""光色跳了" | 交接层 | `../cinema-craft/references/frame-handoff.md` / `continuity-contract.md` / `handoff-control.md` |
+| 跨镜衔接 | "脸变了""动作断了""光色跳了" | 交接层 | `../../cinema-craft/references/frame-handoff.md` / `continuity-contract.md` / `handoff-control.md` |
 | 生成质量 | "手错了""人群在滑""背景是死的" | 提示词/路线层 | `generation-failure-tree.md` 速查表、`prompt-qa.md`、`scene-motion-gate.md` |
 | 合规 / 平台 | "字幕挡住了""标识没了""画幅不对" | 交付层 | `platform-specs.md` 安全区、`content-compliance.md` 红线 |
 | 流程 / 沟通 | "怎么不问我""重复问了三遍""进度没说清" | 流程层 | `SKILL.md` 门禁时机、`resume-protocol.md` 状态卡 |

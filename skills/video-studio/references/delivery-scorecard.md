@@ -19,7 +19,7 @@
 | 全镜确认门禁 | | `03_work/shot-acceptance.md` | 全部通过：是/否，确认时间 __ |
 | 镜头衔接十维 / 十一维 | | `03_work/continuity-check.md` | 检查切点 __ 对，P0/P1 剩余 __ |
 | 尾帧交接链 | | `03_work/frame-handoff.md` | 交接 __ 对，作废重出 __ 对 |
-| 后期转场门禁（改过转场时） | | `../cinema-craft/references/post-transition-gate.md` | 六类逐项：__ |
+| 后期转场门禁（改过转场时） | | `../../cinema-craft/references/post-transition-gate.md` | 六类逐项：__ |
 | 场景运动（全类型） | | `scene-motion-gate.md` / 分镜 | 写动态没动 __ 镜，意外冻结 __ 镜 |
 | 提示词落地 | | `prompt-qa.md` / `03_work/prompts/` | 场景运动/运镜/特效编号漏写 __ 处 |
 | 成片规格脚本检查 | | `check.sh` 输出 | 分辨率/时长/音轨/黑场/响度 |
