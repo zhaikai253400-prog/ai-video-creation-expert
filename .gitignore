@@ -1,0 +1,19 @@
+# 构建产物
+dist/
+*.zip
+
+# Python / 编辑器缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+
+# 本地安装脚本生成的记录文件，不入库
+INSTALL-RECORD.md

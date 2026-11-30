@@ -1,0 +1,138 @@
+{
+  "mcpServers": {
+    "custom-generation-api": {
+      "type": "http",
+      "url": "${CUSTOM_API_BASE_URL}",
+      "headers": {
+        "Authorization": "Bearer ${CUSTOM_API_KEY}"
+      },
+      "x-workbuddy": {
+        "displayName": {
+          "zh": "自定义生成 API",
+          "en": "Custom Generation API"
+        },
+        "description": {
+          "zh": "连接用户自有的 OpenAI 兼容生图 / 生视频 API。基础地址、端点、模型与密钥由 WorkBuddy 统一授权表单收集并安全保存，不会写入专家包。",
+          "en": "Connect a user-owned OpenAI-compatible image/video generation API. Base URL, endpoints, models and the key are collected by the WorkBuddy authorization form and stored locally, never written into the expert package."
+        },
+        "auth": {
+          "type": "token",
+          "tokenSchema": {
+            "title": {
+              "zh": "配置自定义生成 API",
+              "en": "Configure Custom Generation API"
+            },
+            "description": {
+              "zh": "填写第三方生成 API 的基础地址、端点、模型与密钥。密钥仅保存在本地，专家包与对话中均不会出现明文。",
+              "en": "Enter the base URL, endpoints, models and key of your generation API. The key is stored locally only and never appears in the package or chat."
+            },
+            "fields": [
+              {
+                "key": "CUSTOM_API_BASE_URL",
+                "label": {
+                  "zh": "基础地址",
+                  "en": "Base URL"
+                },
+                "placeholder": {
+                  "zh": "https://api.example.com/v1",
+                  "en": "https://api.example.com/v1"
+                },
+                "type": "text",
+                "required": true,
+                "description": {
+                  "zh": "需以 http:// 或 https:// 开头",
+                  "en": "Must start with http:// or https://"
+                }
+              },
+              {
+                "key": "CUSTOM_API_IMAGE_ENDPOINT",
+                "label": {
+                  "zh": "生图端点",
+                  "en": "Image endpoint"
+                },
+                "placeholder": {
+                  "zh": "/images/generations",
+                  "en": "/images/generations"
+                },
+                "type": "text",
+                "required": false,
+                "description": {
+                  "zh": "仅使用自定义生图后端时填写",
+                  "en": "Only needed when using the custom image backend"
+                }
+              },
+              {
+                "key": "CUSTOM_API_VIDEO_ENDPOINT",
+                "label": {
+                  "zh": "生视频端点",
+                  "en": "Video endpoint"
+                },
+                "placeholder": {
+                  "zh": "/videos/generations",
+                  "en": "/videos/generations"
+                },
+                "type": "text",
+                "required": false,
+                "description": {
+                  "zh": "仅使用自定义生视频后端时填写",
+                  "en": "Only needed when using the custom video backend"
+                }
+              },
+              {
+                "key": "CUSTOM_API_IMAGE_MODEL",
+                "label": {
+                  "zh": "生图模型",
+                  "en": "Image model"
+                },
+                "placeholder": {
+                  "zh": "模型名或 ID",
+                  "en": "Model name or ID"
+                },
+                "type": "text",
+                "required": false,
+                "description": {
+                  "zh": "运行时事实，提交前核对",
+                  "en": "Runtime fact, verify before submitting"
+                }
+              },
+              {
+                "key": "CUSTOM_API_VIDEO_MODEL",
+                "label": {
+                  "zh": "生视频模型",
+                  "en": "Video model"
+                },
+                "placeholder": {
+                  "zh": "模型名或 ID",
+                  "en": "Model name or ID"
+                },
+                "type": "text",
+                "required": false,
+                "description": {
+                  "zh": "运行时事实，提交前核对",
+                  "en": "Runtime fact, verify before submitting"
+                }
+              },
+              {
+                "key": "CUSTOM_API_KEY",
+                "label": {
+                  "zh": "API 密钥",
+                  "en": "API key"
+                },
+                "placeholder": {
+                  "zh": "请输入第三方生成 API 密钥",
+                  "en": "Enter your generation API key"
+                },
+                "type": "password",
+                "required": true,
+                "description": {
+                  "zh": "将写入 Authorization Header，全程不明文展示",
+                  "en": "Written into the Authorization header, never shown in plain text"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

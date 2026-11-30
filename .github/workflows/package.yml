@@ -1,0 +1,26 @@
+name: Package Expert
+
+on:
+  push:
+    branches: [main, develop]
+    tags: ["v*"]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify and build package
+        run: python tools/package.py
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-video-creation-expert-${{ github.ref_name }}
+          path: dist/*.zip
+          if-no-files-found: error
